@@ -5,7 +5,7 @@ machine with atomic restart, a mesh manifest library, a lighting applier with si
 and a small client juice kit. No game content is included.
 
 ## Start a new game from it
-1. Copy the repo (do not fork history): `cp -R roblox-starter my-game && cd my-game && rm -rf .git && git init`.
+1. Create the game from this template (clean history, its own repo): `roblox-new-game my-game` (installed by [roblox-workflow](https://github.com/estebanhirzfeld/roblox-workflow)), or on GitHub use **Use this template**. The Gentle Shell `roblox` skill offers this automatically when you start a new game.
 2. Change `"name"` in `default.project.json`; set `"game"` in `art/style.json`.
 3. Fill in `docs/contracts.md` (core loop, first 60 s, session scenario, modules, guardian-owned list).
 4. Fill in `art/style.json` (palette, lighting, scale, ui, cameras, `prompt_style`).
@@ -52,3 +52,5 @@ Requires `rojo`, `luau-lsp`, `selene`, `stylua`, `lune`, `curl`.
 2. File > Save to File once.
 3. Set Lighting > LightingStyle manually (scripts cannot always write it; the applier tries via pcall).
 4. Data or purchase games: publish a private place, enable API access, create placeholder products.
+
+The Gentle Shell skill, agents and profile notes that drive this starter live in [roblox-workflow](https://github.com/estebanhirzfeld/roblox-workflow).
