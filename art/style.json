@@ -1,0 +1,170 @@
+{
+  "game": "GAME_TITLE",
+  "version": 1,
+  "_calibrated": false,
+  "prompt_style": "stylized clean silhouettes, readable shapes, cohesive PBR textures, balanced daylight",
+  "palette": {
+    "primary": "#F5B700",
+    "primary_dark": "#C68B00",
+    "accent": "#FF595E",
+    "secondary": "#1982C4",
+    "ground": "#8AC926",
+    "foliage": "#52B788",
+    "wood": "#A97142",
+    "stone": "#7D8597",
+    "water": "#38BDF8",
+    "sky_horizon": "#CBEAFE",
+    "ui_bg": "#111827",
+    "ui_surface": "#1F2937",
+    "ui_text": "#F9FAFB",
+    "ui_stroke": "#030712",
+    "ui_warning": "#EF4444"
+  },
+  "materials": {
+    "ground": "Enum.Material.Grass",
+    "path": "Enum.Material.Slate",
+    "foliage": "Enum.Material.SmoothPlastic",
+    "wood": "Enum.Material.WoodPlanks",
+    "stone": "Enum.Material.Rock",
+    "accent": "Enum.Material.Neon",
+    "water": "Enum.Material.Water"
+  },
+  "lighting": {
+    "LightingStyle": "Realistic",
+    "human_step": "Set Lighting > LightingStyle manually in Roblox Studio Properties (Realistic or Soft).",
+    "Lighting": {
+      "ClockTime": 14.5,
+      "GeographicLatitude": 23.5,
+      "Brightness": 2.4,
+      "Ambient": "#6B7280",
+      "OutdoorAmbient": "#64748B",
+      "ColorShift_Top": "#FFFBEB",
+      "ColorShift_Bottom": "#93C5FD",
+      "EnvironmentDiffuseScale": 0.7,
+      "EnvironmentSpecularScale": 0.5,
+      "GlobalShadows": true,
+      "ShadowSoftness": 0.25,
+      "ExposureCompensation": 0
+    },
+    "realistic": {
+      "LightingStyle": "Realistic",
+      "Brightness": 3.0,
+      "EnvironmentDiffuseScale": 1.0,
+      "EnvironmentSpecularScale": 0.9,
+      "ExposureCompensation": -0.3
+    },
+    "Atmosphere": {
+      "Density": 0.24,
+      "Offset": 0.1,
+      "Color": "#CBEAFE",
+      "Decay": "#93C5FD",
+      "Glare": 0.3,
+      "Haze": 0.5
+    },
+    "ColorCorrectionEffect": {
+      "Enabled": true,
+      "Brightness": 0.02,
+      "Contrast": 0.12,
+      "Saturation": 0.15,
+      "TintColor": "#FFFFFF"
+    },
+    "BloomEffect": {
+      "Enabled": true,
+      "Intensity": 0.35,
+      "Size": 22,
+      "Threshold": 1.5
+    },
+    "SunRaysEffect": {
+      "Enabled": true,
+      "Intensity": 0.2,
+      "Spread": 0.65
+    },
+    "DepthOfFieldEffect": {
+      "Enabled": false,
+      "FarIntensity": 0.15,
+      "NearIntensity": 0,
+      "InFocusRadius": 60,
+      "FocusDistance": 40
+    }
+  },
+  "scale": {
+    "player_height_studs": 5,
+    "play_area_studs": 120,
+    "collectible": {
+      "diameter": 3.5,
+      "thickness": 1.0,
+      "hover_height": 2.5
+    },
+    "landmark": {
+      "width": 16,
+      "depth": 12,
+      "height": 24
+    }
+  },
+  "ui": {
+    "screen_gui": {
+      "name": "HudGui",
+      "IgnoreGuiInset": false,
+      "ScreenInsets": "Enum.ScreenInsets.CoreUISafeInsets",
+      "ResetOnSpawn": false
+    },
+    "fonts": {
+      "display": "Enum.Font.FredokaOne",
+      "label": "Enum.Font.GothamBold"
+    },
+    "corner_radius": {
+      "pill": {
+        "Scale": 0.5,
+        "Offset": 0
+      },
+      "card": {
+        "Scale": 0,
+        "Offset": 14
+      }
+    },
+    "stroke": {
+      "Thickness": 3,
+      "Color": "#030712"
+    },
+    "min_touch_target_px": 48,
+    "safe_area": {
+      "top_margin_scale": 0.03,
+      "side_margin_scale": 0.03,
+      "reserved_thumbstick_zone": {
+        "Position": {
+          "X": { "Scale": 0, "Offset": 0 },
+          "Y": { "Scale": 0.58, "Offset": 0 }
+        },
+        "Size": {
+          "X": { "Scale": 0.28, "Offset": 0 },
+          "Y": { "Scale": 0.42, "Offset": 0 }
+        }
+      },
+      "reserved_jump_zone": {
+        "Position": {
+          "X": { "Scale": 0.72, "Offset": 0 },
+          "Y": { "Scale": 0.58, "Offset": 0 }
+        },
+        "Size": {
+          "X": { "Scale": 0.28, "Offset": 0 },
+          "Y": { "Scale": 0.42, "Offset": 0 }
+        }
+      }
+    }
+  },
+  "cameras": {
+    "spawn_view": {
+      "position": [0, 10, 48],
+      "lookAt": [0, 6, 0]
+    },
+    "overview": {
+      "position": [64, 48, 64],
+      "lookAt": [0, 4, 0]
+    },
+    "landmark_closeup": {
+      "position": [-18, 12, 18],
+      "lookAt": [0, 10, 0]
+    }
+  },
+  "assets": []
+}
