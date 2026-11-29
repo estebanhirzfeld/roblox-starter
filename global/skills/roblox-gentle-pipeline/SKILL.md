@@ -167,6 +167,7 @@ Guardian fixes guardian-owned paths; builders (or the Sonnet writer) fix their o
 - Critic stays a different model family from the art director; if unavailable, pause visual judging and use owner captures.
 - Guardian never degrades to flash; if unavailable, pause guarded work.
 - Any model change mid-slice forces a checkpoint first: commit, state summary, `save_place` if the place was saved.
+- **Image quota fallback (art director).** When the art director returns `status: quota_exhausted`, the parent does not retry and does not switch silently. It asks the human with `ask_user_choice`: question "Gemini image quota is exhausted (resets in <time>). Switch to manual mode? I give you the exact prompt to paste in the Gemini web chat and where to save each image, then I continue." Options: `Manual mode` (relaunch the same task with `manual: approved`), `Wait for the quota` (mark the image stage blocked, keep working on stages that do not need images), `Skip this image` (continue without it and note it in the slice report). In manual mode the parent relays the numbered requests verbatim, waits for the human to say the files are saved, then resumes the art director to verify them. Other image-free work keeps running meanwhile.
 
 ### Session hygiene
 - Read order for any worker: the task, `docs/contracts.md`, `art/style.json`, `assets/manifest.json`, then the named skills.

@@ -39,7 +39,17 @@ Input: capture paths / contact sheet (timed sequence, fixed cameras, phone viewp
 `<instance path or style.json key>: <property> <current> -> <target> [style-only | gameplay-touching] (why)`
 Subjective calls go in `taste_notes` for the human. Never answer with adjectives alone.
 
+### manual (image quota fallback)
+Use only when the parent's task says `manual: approved`. Do NOT call image generation. For each image the mode would have generated, return one numbered request the human runs in the Gemini web chat:
+- `prompt`: the exact text to paste (composition, palette with hex, style words from `prompt_style`, aspect ratio, "no text, no logos" unless text is wanted).
+- `attach`: reference files to upload with it (for `target`: the real capture path), or `none`.
+- `save_as`: the exact repo path and format (e.g. `art/concepts/target_v1.png`, 16:9 PNG; icons 1:1 PNG with a plain or transparent background).
+- `check`: what the image must show so it can be accepted.
+When the parent reports the files are saved, verify each with `ls` and `file`, open it with `read`, accept or ask for one redo with a corrected prompt, then finish the original mode (style.json, ranked diffs) from those images.
+
 Stage context: `bible` is stage 2, `target` stage 7 (from a real capture, never from imagination), `critique` after stages 8 and 10, `assets` stage 14.
 
 ## Return
+If image generation fails with a quota or rate error (e.g. `RESOURCE_EXHAUSTED`, `429`, "quota reached"), stop at once, write nothing more, and return `status: quota_exhausted` with the error text, its reset time if shown, and which images were still pending. Never switch to manual mode on your own.
+
 Briefly report: mode, files written (verified on disk), what each image shows, ranked property diffs (`style-only` vs `gameplay-touching`), and any `taste_notes` or open questions.
