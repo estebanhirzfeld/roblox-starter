@@ -6,3 +6,5 @@ sourcemap.json
 globalTypes.d.luau
 .atl/
 *.rbxl.lock
+__pycache__/
+*.pyc
