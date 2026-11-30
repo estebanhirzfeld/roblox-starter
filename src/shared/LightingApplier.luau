@@ -2,6 +2,8 @@
 -- LightingApplier.luau
 -- Applies lighting and post-processing from art/style.json (Rojo-synced at ReplicatedStorage.ArtStyle),
 -- removes foreign template post effects, maintains singletons, and attempts LightingStyle via pcall.
+-- art/style.json is the source of truth: apply() runs at every server start, so lighting changed only
+-- in Edit mode is overwritten in Play. Change style.json, then capture in Play.
 
 local Lighting = game:GetService("Lighting")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -273,6 +275,37 @@ function LightingApplier.apply(styleOverride: { [string]: any }?): boolean
 			end
 			if typeof(sunCfg.Spread) == "number" then
 				sunRays.Spread = sunCfg.Spread
+			end
+		end
+	end
+
+	-- Optional: the template Sky is not managed unless style.json has a lighting.Sky block.
+	if typeof(lightingBlock.Sky) == "table" then
+		local skyCfg = lightingBlock.Sky
+		local sky = getOrMake(Lighting, "Sky", "Sky")
+		if sky:IsA("Sky") then
+			local function textureId(value: any, current: string): string
+				return if typeof(value) == "string" then value else current
+			end
+			sky.SkyboxBk = textureId(skyCfg.SkyboxBk, sky.SkyboxBk)
+			sky.SkyboxDn = textureId(skyCfg.SkyboxDn, sky.SkyboxDn)
+			sky.SkyboxFt = textureId(skyCfg.SkyboxFt, sky.SkyboxFt)
+			sky.SkyboxLf = textureId(skyCfg.SkyboxLf, sky.SkyboxLf)
+			sky.SkyboxRt = textureId(skyCfg.SkyboxRt, sky.SkyboxRt)
+			sky.SkyboxUp = textureId(skyCfg.SkyboxUp, sky.SkyboxUp)
+			sky.SunTextureId = textureId(skyCfg.SunTextureId, sky.SunTextureId)
+			sky.MoonTextureId = textureId(skyCfg.MoonTextureId, sky.MoonTextureId)
+			if typeof(skyCfg.StarCount) == "number" then
+				sky.StarCount = math.max(0, math.floor(skyCfg.StarCount))
+			end
+			if typeof(skyCfg.CelestialBodiesShown) == "boolean" then
+				sky.CelestialBodiesShown = skyCfg.CelestialBodiesShown
+			end
+			if typeof(skyCfg.SunAngularSize) == "number" then
+				sky.SunAngularSize = skyCfg.SunAngularSize
+			end
+			if typeof(skyCfg.MoonAngularSize) == "number" then
+				sky.MoonAngularSize = skyCfg.MoonAngularSize
 			end
 		end
 	end

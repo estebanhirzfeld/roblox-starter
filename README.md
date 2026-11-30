@@ -24,7 +24,7 @@ docs/contracts.md      contracts template
 src/shared/            Config, InteractionCheck, Remotes, MeshLibrary, LightingApplier
 src/server/            SessionService
 src/build/             Lighting build script
-src/client/            JuiceKit
+src/client/            JuiceKit (module) + JuiceKitStart (LocalScript)
 tests/                 Lune specs
 tools/check.sh         type check + lint + format
 ```
@@ -43,14 +43,25 @@ Requires `rojo`, `luau-lsp`, `selene`, `stylua`, `lune`, `curl`.
       exactly one of each effect (find-or-create singletons).
 - [ ] `.gitignore` contains `/build/`.
 - [ ] Human uses Save-to-File once (`save_place` only works after that).
-- [ ] Human sets `Lighting > LightingStyle` (Realistic or Soft, see `art/style.json`).
+- [ ] `Lighting.LightingStyle` matches `art/style.json` when read in Play (the applier sets it via pcall;
+      set it by hand only if the Play read does not match).
+- [ ] Rename `"name"` in `default.project.json` and `"game"` in `art/style.json`.
 - [ ] Capture at t=0 and t=+10 s proving no burn-out.
 - [ ] `./tools/check.sh` ends with CHECK_OK and the Lune tests pass.
 
 ## Human steps
 1. `rojo serve` in a dedicated terminal; connect the Rojo plugin in Studio.
 2. File > Save to File once.
-3. Set Lighting > LightingStyle manually (scripts cannot always write it; the applier tries via pcall).
+3. Set Lighting > LightingStyle by hand only if a Play read shows the applier could not write it.
 4. Data or purchase games: publish a private place, enable API access, create placeholder products.
+
+## Notes
+- `art/style.json` is the source of truth for lighting: `LightingApplier.apply()` runs at every server
+  start, so lighting changed only in Edit is overwritten in Play. Change style.json, capture in Play.
+- The template Sky is left alone unless `lighting.Sky` exists (Skybox*, Sun/MoonTextureId, StarCount,
+  CelestialBodiesShown, Sun/MoonAngularSize).
+- `Workspace.FallenPartsDestroyHeight` is not script-writable: set it in `default.project.json`.
+- End a session from another server service with `ServerStorage.EndSession:Invoke()`; never write
+  `SessionState` directly (the timer would keep running).
 
 The Gentle Shell skill, agents and profile notes that drive this starter live in [roblox-workflow](https://github.com/estebanhirzfeld/roblox-workflow).

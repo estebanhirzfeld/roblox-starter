@@ -35,7 +35,8 @@
     "Workspace": {
       "$className": "Workspace",
       "$properties": {
-        "Gravity": 196.2
+        "Gravity": 196.2,
+        "FallenPartsDestroyHeight": -500
       }
     }
   }

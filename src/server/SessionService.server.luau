@@ -3,6 +3,8 @@
 -- Server-authoritative session state machine: Workspace attributes SessionState ("running" | "ended")
 -- and SessionTimeLeft, plus atomic restart via ServerStorage.RebuildWorld (BindableFunction)
 -- triggered through Remotes.register("RequestRestart", ...).
+-- Other server services end the run early with ServerStorage.EndSession:Invoke() (BindableFunction,
+-- returns true if a running session was ended); never write SessionState directly.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -37,10 +39,14 @@ if rebuildWorld:GetAttribute("HasHandler") ~= true then
 	end
 end
 
+local endSessionBindable = getOrCreateBindable(ServerStorage, "EndSession")
+
 local restarting = false
 local runId = 0
 
 local function endSession()
+	-- Bumping runId stops the running timer so it never overwrites SessionTimeLeft afterwards.
+	runId += 1
 	workspace:SetAttribute(TIME_ATTRIBUTE, 0)
 	workspace:SetAttribute(STATE_ATTRIBUTE, STATE_ENDED)
 end
@@ -60,7 +66,8 @@ local function startSession()
 		local timeLeft = duration
 		while timeLeft > 0 do
 			task.wait(1)
-			if myRun ~= runId then
+			-- Stop if a newer run replaced this one or the session was ended by any path.
+			if myRun ~= runId or workspace:GetAttribute(STATE_ATTRIBUTE) ~= STATE_RUNNING then
 				return
 			end
 			timeLeft -= 1
@@ -97,10 +104,19 @@ local function restartSession(): boolean
 		warn(`SessionService: world rebuild failed, session stays ended: {tostring(rebuilt)}`)
 		return false
 	end
+	-- Start the new run before respawning so its state (and any per-run reset) exists when characters load.
+	startSession()
 	for _, player in Players:GetPlayers() do
 		spawnCharacter(player)
 	end
-	startSession()
+	return true
+end
+
+endSessionBindable.OnInvoke = function(): boolean
+	if workspace:GetAttribute(STATE_ATTRIBUTE) ~= STATE_RUNNING then
+		return false
+	end
+	endSession()
 	return true
 end
 
